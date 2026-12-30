@@ -3,21 +3,22 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>[EXECUTING KERNEL...]</title>
+    <title>Executando Kernel // Zerantium</title>
     <style>
       :root {
-        --bg: #020402;
-        --panel: #040a04;
-        --sunk: #010301;
-        --line: #00ff41;
-        --fg: #00ff41;
-        --bright: #aaffaa;
-        --dim: #008f11;
-        --faint: #00550a;
-        --ok: #00ff41;
-        --bad: #ff2a2a;
-        --warn: #ffcc00;
-        --mono: "Courier New", Consolas, "DejaVu Sans Mono", monospace;
+        --bg: #0f1115;
+        --surface: #161920;
+        --surface-alt: #1d212b;
+        --border: #272c38;
+        --text: #cbd5e1;
+        --bright: #f1f5f9;
+        --muted: #8b95a5;
+        --accent: #38bdf8;
+        --ok: #34d399;
+        --bad: #f87171;
+        --warn: #fbbf24;
+        --mono: "Courier New", Consolas, monospace;
+        --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       }
       * {
         box-sizing: border-box;
@@ -28,109 +29,81 @@
         padding: 0;
         height: 100%;
         background: var(--bg);
-        color: var(--fg);
+        color: var(--text);
         font: 14px/1.4 var(--mono);
-        text-shadow: 0 0 6px rgba(0, 255, 65, 0.55);
         display: flex;
         flex-direction: column;
         overflow: hidden;
       }
-      /* Efeito de linhas de monitor antigo (CRT) */
-      body::after {
-        content: "";
-        position: fixed;
-        inset: 0;
-        background: repeating-linear-gradient(
-          0deg,
-          rgba(0, 0, 0, 0.25) 0px,
-          rgba(0, 0, 0, 0.25) 1px,
-          transparent 1px,
-          transparent 3px
-        );
-        pointer-events: none;
-        z-index: 99;
-      }
       #brand {
-        padding: 10px 14px;
-        border-bottom: 2px solid var(--line);
-        background: var(--panel);
-        text-align: center;
-        box-shadow: 0 0 15px rgba(0, 255, 65, 0.25);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 20px;
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
       }
       #brand b {
         color: var(--bright);
-        font-size: 16px;
-        font-weight: 700;
-        letter-spacing: 0.2em;
+        font: 600 14px/1 var(--font);
+        letter-spacing: 0.08em;
       }
-      /* Barra de memória em destaque */
       #ramBox {
         overflow: hidden;
-        padding: 8px 14px;
-        border-bottom: 1px dashed var(--dim);
-        background: #061206;
-        color: var(--bright);
-        font: 700 13px/1.4 var(--mono);
+        padding: 10px 20px;
+        border-bottom: 1px solid var(--border);
+        background: var(--surface-alt);
+        color: var(--muted);
+        font: 12px/1.4 var(--mono);
         text-overflow: ellipsis;
         white-space: nowrap;
       }
       #ramBox::before {
-        content: "[MEM_DUMP] >> ";
-        color: var(--dim);
+        content: "RAM: ";
+        color: var(--accent);
+        font-weight: 700;
       }
-      /* Terminal de logs sempre visível */
       #wrap {
         display: flex;
         flex-direction: column;
         flex: 1;
         min-height: 0;
-        padding: 14px 18px 34px;
+        padding: 16px 20px 36px;
       }
       #state {
         display: block;
-        margin: 0 0 10px;
-        font-size: 18px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
+        margin: 0 0 12px;
+        color: var(--bright);
+        font: 600 16px/1.3 var(--font);
       }
       #state:empty::before {
-        content: "> INJECTING KERNEL PAYLOAD... STAND BY_";
-        animation: blink 1s step-end infinite;
-      }
-      @keyframes blink {
-        50% {
-          opacity: 0.3;
-        }
+        content: "Injetando exploit de kernel...";
+        color: var(--accent);
       }
       #out {
         display: block;
         flex: 1;
         min-height: 0;
         overflow-y: auto;
-        padding: 14px;
-        border: 1px solid var(--line);
-        box-shadow: inset 0 0 20px rgba(0, 255, 65, 0.15), 0 0 12px rgba(0, 255, 65, 0.2);
-        background: var(--sunk);
-        font: 13px/1.5 var(--mono);
+        padding: 16px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font: 13px/1.6 var(--mono);
         white-space: pre-wrap;
       }
       #out:empty::before {
-        content: "root@ps4:~# initializing webkit exploit...\nroot@ps4:~# grooming heap allocations...\nroot@ps4:~# waiting for ring-0 access...";
-        color: var(--dim);
+        content: "zerantium@ps4:~$ iniciando exploit webkit...\nzerantium@ps4:~$ preparando alocacao de heap...\nzerantium@ps4:~$ aguardando acesso ao kernel...";
+        color: var(--muted);
       }
-      /* Spinner no canto superior direito para não tampar o terminal */
       #spin {
-        position: fixed;
-        top: 9px;
-        right: 16px;
-        width: 22px;
-        height: 22px;
-        border: 3px solid var(--faint);
-        border-top-color: var(--ok);
+        width: 18px;
+        height: 18px;
+        border: 2px solid var(--border);
+        border-top-color: var(--accent);
         border-radius: 50%;
-        animation: spin 0.7s linear infinite;
-        z-index: 10;
+        animation: spin 0.8s linear infinite;
       }
       @keyframes spin {
         to {
@@ -139,16 +112,13 @@
       }
       #msg {
         display: none;
-        padding: 12px;
-        margin: 0 18px 10px;
-        border: 2px solid var(--ok);
-        background: #061a06;
+        padding: 14px 18px;
+        margin: 16px 20px 0;
+        border-radius: 10px;
+        border: 1px solid var(--ok);
+        background: rgba(52, 211, 153, 0.08);
         text-align: center;
-        font-size: 18px;
-        font-weight: 700;
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
-        box-shadow: 0 0 20px rgba(0, 255, 65, 0.4);
+        font: 600 15px/1.3 var(--font);
       }
       body.done #spin,
       body.fail #spin {
@@ -156,59 +126,57 @@
       }
       body.done #msg {
         display: block;
-        color: var(--bright);
+        color: var(--ok);
       }
       body.fail #msg {
         display: block;
         border-color: var(--bad);
-        background: #1f0505;
+        background: rgba(248, 113, 113, 0.08);
         color: var(--bad);
-        text-shadow: 0 0 8px rgba(255, 42, 42, 0.7);
       }
       .notice {
         margin: 1em 0;
-        padding: 0.8em 1em;
-        border: 2px solid var(--bad);
-        background: #1f0505;
-        color: #ff8888;
-        font: 700 16px/1.4 var(--mono);
-        text-shadow: none;
+        padding: 0.9em 1em;
+        border-radius: 8px;
+        border: 1px solid var(--bad);
+        background: rgba(248, 113, 113, 0.08);
+        color: var(--bad);
+        font: 600 13px/1.4 var(--mono);
       }
       .byline {
         position: fixed;
-        bottom: 8px;
-        left: 18px;
+        bottom: 10px;
+        left: 20px;
         margin: 0;
-        color: var(--dim);
-        font: 11px/1 var(--mono);
-        letter-spacing: 0.08em;
+        color: var(--muted);
+        font: 11px/1 var(--font);
       }
       .ok {
-        color: var(--bright);
+        color: var(--ok);
       }
       .bad {
         color: var(--bad);
-        text-shadow: 0 0 6px rgba(255, 42, 42, 0.6);
       }
       .warn {
         color: var(--warn);
-        text-shadow: 0 0 6px rgba(255, 204, 0, 0.6);
       }
       code {
-        color: #88ffaa;
+        color: var(--accent);
       }
     </style>
   </head>
   <body>
-    <div id="brand"><b>[ KERNEL_TERMINAL // RING-0 ]</b></div>
-    <div id="ramBox">RAM: scanning heap...</div>
-    <div id="spin"></div>
-    <div id="msg">SYSTEM COMPROMISED // RESTART REQUIRED</div>
+    <div id="brand">
+      <b>KERNEL // RING-0</b>
+      <div id="spin"></div>
+    </div>
+    <div id="ramBox">escaneando heap...</div>
+    <div id="msg">Exploit concluído — Reinicialização necessária</div>
     <div id="wrap">
       <div id="state"></div>
       <div id="out"></div>
     </div>
-    <p class="byline">By: ZERANTIUM</p>
+    <p class="byline">Zerantium PS4 Host</p>
     <script type="module">
       import "./jb.js";
     </script>
