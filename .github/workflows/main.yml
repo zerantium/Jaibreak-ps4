@@ -1,4 +1,4 @@
-name: Extrair ZIP
+name: Mover arquivos
 on:
   workflow_dispatch:
 
@@ -6,15 +6,16 @@ permissions:
   contents: write
 
 jobs:
-  unzip:
+  mover:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: |
-          unzip -o ps4-main.zip
-          rm ps4-main.zip
+          shopt -s dotglob
+          mv ps4-main/* .
+          rmdir ps4-main
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add .
-          git commit -m "Extrai arquivos"
+          git commit -m "Move arquivos para a raiz"
           git push
