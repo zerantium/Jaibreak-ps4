@@ -3,23 +3,37 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>[ROOT@PS4:~#]</title>
+    <title>Zerantium // PS4 Host</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="scanlines"></div>
-    <div id="brand"><b>[ SYSTEM // AUTO_OVERRIDE ]</b></div>
-
-    <div class="shell">
-      <div class="img-frame">
-        <img class="meme" src="meme.png" alt="" />
+    <header id="brand">
+      <div class="brand-left">
+        <span class="status-dot"></span>
+        <b>ZERANTIUM</b>
       </div>
+      <span class="fw-pill">FW 12.00 — 14.02</span>
+    </header>
 
-      <main class="panel">
-        <p class="lede">&gt; PAYLOAD: GOLDHEN.BIN [LOCKED]</p>
-        <p class="sub-lede">&gt; MODE: AUTO_EXECUTION_SEQUENCE</p>
+    <main class="shell">
+      <section class="panel">
+        <div class="panel-top">
+          <h1>Exploit de Kernel</h1>
+          <p class="subtitle">Execução automática via navegador</p>
+        </div>
 
-        <!-- Formulário original oculto para o launch.js funcionar sem erros -->
+        <div class="specs">
+          <div class="spec-card">
+            <span class="spec-label">Payload</span>
+            <span class="spec-value">GoldHEN</span>
+          </div>
+          <div class="spec-card">
+            <span class="spec-label">Modo</span>
+            <span class="spec-value">Automático</span>
+          </div>
+        </div>
+
+        <!-- Controles originais ocultos para o launch.js funcionar sem erros -->
         <form class="pick" id="pick">
           <div class="hidden-controls">
             <input type="radio" name="payload" value="hen" />
@@ -27,22 +41,20 @@
             <input type="checkbox" id="auto" checked />
           </div>
 
-          <!-- Visual limpo da contagem regressiva -->
           <div class="status-box">
-            <p class="count" id="count">INITIALIZING...</p>
+            <p class="count" id="count">Inicializando...</p>
             <div class="progress-track">
               <div class="progress-bar"></div>
             </div>
             <p class="count cache-text" id="cache" aria-live="polite"></p>
           </div>
 
-          <!-- Botão único para disparar imediatamente -->
-          <button class="btn" type="submit">&gt; EXECUTAR AGORA_</button>
+          <button class="btn" type="submit">Executar Agora</button>
         </form>
-      </main>
-    </div>
+      </section>
+    </main>
 
-    <p class="byline">By: ZERANTIUM</p>
+    <footer class="byline">Zerantium PS4 Host</footer>
     <script src="launch.js"></script>
   </body>
 </html>
