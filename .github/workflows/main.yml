@@ -1,0 +1,23 @@
+name: Extrair main-ps4.zip
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descompactar arquivo
+        run: |
+          unzip -o main-ps4.zip
+          rm main-ps4.zip
+      - name: Salvar no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add .
+          git commit -m "Extrai main-ps4.zip"
+          git push
