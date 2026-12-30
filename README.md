@@ -1,6 +1,6 @@
 # Zerantium PS4 Exploit (12.00 - 14.02)
 
-Host oficial de desbloqueio (Kernel Exploit) via navegador para PlayStation 4, desenvolvido por **Zerantium**.
+Host oficial de desbloqueio (Kernel Exploit) via navegador para PlayStation 4
 
 ---
 
