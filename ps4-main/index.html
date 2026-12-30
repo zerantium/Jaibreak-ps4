@@ -1,0 +1,48 @@
+<!doctype html>
+<html class="landing" lang="pt-BR" manifest="cache.appcache">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>[ROOT@PS4:~#]</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="scanlines"></div>
+    <div id="brand"><b>[ SYSTEM // AUTO_OVERRIDE ]</b></div>
+
+    <div class="shell">
+      <div class="img-frame">
+        <img class="meme" src="meme.png" alt="" />
+      </div>
+
+      <main class="panel">
+        <p class="lede">&gt; PAYLOAD: GOLDHEN.BIN [LOCKED]</p>
+        <p class="sub-lede">&gt; MODE: AUTO_EXECUTION_SEQUENCE</p>
+
+        <!-- Formulário original oculto para o launch.js funcionar sem erros -->
+        <form class="pick" id="pick">
+          <div class="hidden-controls">
+            <input type="radio" name="payload" value="hen" />
+            <input type="radio" name="payload" value="goldhen" checked />
+            <input type="checkbox" id="auto" checked />
+          </div>
+
+          <!-- Visual limpo da contagem regressiva -->
+          <div class="status-box">
+            <p class="count" id="count">INITIALIZING...</p>
+            <div class="progress-track">
+              <div class="progress-bar"></div>
+            </div>
+            <p class="count cache-text" id="cache" aria-live="polite"></p>
+          </div>
+
+          <!-- Botão único para disparar imediatamente -->
+          <button class="btn" type="submit">&gt; EXECUTAR AGORA_</button>
+        </form>
+      </main>
+    </div>
+
+    <p class="byline">By: ZERANTIUM</p>
+    <script src="launch.js"></script>
+  </body>
+</html>
